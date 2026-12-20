@@ -10,9 +10,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Score Hub">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="favicon-32.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="favicon-32.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -563,7 +563,7 @@ textarea.field{height:150px;padding:12px 14px;font:13px/1.4 ui-monospace,SFMono-
   const gearBtn = `<button class="ib" data-act="settings" aria-label="Settings">${ic('gear')}</button>`;
   const tabHead = (t, sub) => `<div class="ttl"><h1>${t}</h1><span>${sub}</span></div>${gearBtn}`;
   const HEAD = {
-    home: () => `<div class="brand"><img src="logo.png" alt=""><div class="ttl"><b>Score Hub</b><span>The Hansen family</span></div></div>${gearBtn}`,
+    home: () => `<div class="brand"><img src="logo.png?v=2" alt=""><div class="ttl"><b>Score Hub</b><span>The Hansen family</span></div></div>${gearBtn}`,
     history: () => tabHead('History', S.games.length ? plural(S.games.length, 'game') + ' on record' : 'Every finished game lands here'),
     stats: () => tabHead('Stats', 'Wins, averages and bragging rights'),
     players: () => tabHead('Family', plural(activeRoster().length, 'player')),

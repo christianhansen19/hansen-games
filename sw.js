@@ -1,7 +1,10 @@
 // Score Hub service worker: makes the installed app work offline.
 // The page is fetched network-first (so updates show up right away), everything else cache-first.
-const CACHE = 'scorehub-v4';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'logo.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'scorehub-v5';
+// Icon and manifest URLs carry ?v=N: bump it in index.html, manifest.webmanifest and here whenever the icons change,
+// so Safari and this cache can't keep serving an old image under the same address.
+const V = '?v=2';
+const CORE = ['./', 'index.html', 'manifest.webmanifest' + V, 'logo.png' + V, 'favicon-32.png' + V, 'apple-touch-icon.png' + V, 'icon-192.png' + V, 'icon-512.png' + V];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

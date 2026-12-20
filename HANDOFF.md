@@ -24,7 +24,7 @@ Score Hub is the Hansen family's mobile-first scorekeeping web app for game nigh
 | `tools/draw-icons.py` | Pillow script that renders all icon sizes. |
 | `HANDOFF.md` | This file. |
 
-Icon design: two dice on a zinc gradient with a faint violet glow: a dark die behind, and a white die in front whose five pips use the player palette (red, blue, amber, green, purple), plus two gold sparkles. The favicon is just the white die. The icons are drawn with Pillow: run `python3 tools/draw-icons.py .` from the repo root to regenerate every size, and bump `CACHE` in `sw.js` afterwards.
+Icon design: two dice on a zinc gradient with a faint violet glow: a dark die behind, and a white die in front whose five pips use the player palette (red, blue, amber, green, purple), plus two gold sparkles. The favicon is just the white die. The icons are drawn with Pillow: run `python3 tools/draw-icons.py .` from the repo root to regenerate every size, then bump the `?v=` suffix on every icon and manifest URL (in `index.html`, `manifest.webmanifest` and `sw.js`) and bump `CACHE` in `sw.js`. iPhones cache home-screen icons by URL, so reusing a filename keeps showing the old icon.
 
 ## First task: get it live
 
