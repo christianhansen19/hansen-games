@@ -844,7 +844,7 @@ textarea.field{height:150px;padding:12px 14px;font:13px/1.4 ui-monospace,SFMono-
       <div class="lab">Appearance</div><div class="seg">${[['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button data-act="theme" data-v="${v}" aria-pressed="${S.theme === v}">${l}</button>`).join('')}</div>
       <div class="lab">Backup</div><p class="small">Scores live in this browser only. Copy a backup to move them to another phone or keep them safe, then paste it there with Restore.</p>
       <div class="row2" style="margin-top:0"><button class="btn sec" data-act="backup">${ic('copy')}Copy backup</button><button class="btn sec" data-act="restoreSheet">${ic('upload')}Restore</button></div>
-      <div class="lab">Start over</div><button class="btn danger block" data-act="eraseAll" data-confirm="Tap again to erase everything"><span class="lbl">Erase all games and players</span></button>
+      <div class="lab">Start over</div><button class="btn danger block" data-act="eraseAll">Erase all games and players</button>
       <p class="small center mt2">Score Hub · ${plural(S.games.length, 'game')} · ${plural(S.players.length, 'player')}</p>`);
   }
   function applyTheme(){
@@ -951,13 +951,28 @@ textarea.field{height:150px;padding:12px 14px;font:13px/1.4 ui-monospace,SFMono-
     restoreSheet: () => openSheet(`<form data-form="restore"><h3>Restore a backup</h3><p>Paste a Score Hub backup. It replaces everything on this device.</p>
       <textarea class="field" name="t" placeholder="Paste the backup here" autocomplete="off" spellcheck="false"></textarea>
       <div class="row2"><button type="button" class="btn sec" data-act="settings">Back</button><button class="btn">Restore</button></div></form>`),
-    eraseAll: el => {
-      if (!armed(el)) return;
+    eraseAll: () => {
+      openSheet(`<form data-form="erase" autocomplete="off"><h3>Erase everything?</h3><p>This deletes every game and player on this device and can't be undone. Enter the family password to continue.</p>
+        <input class="field" name="pw" type="password" placeholder="Password" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="Password">
+        <div class="row2"><button type="button" class="btn sec" data-act="settings">Cancel</button><button class="btn danger">Erase everything</button></div></form>`);
+      setTimeout(() => { const i = $('#sheet input'); if (i) i.focus(); }, 350);
+    },
+  };
+  // Only a SHA-256 hash of the erase password is stored, so it can't be read from the page source.
+  const ERASE_HASH = 'a8dcee219c10a9cce5f63af30f5dc6c920c98e517da12777806352522a425eac';
+  async function sha256(text){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  const FORM = {
+    erase: async f => {
+      const pw = f.pw.value.trim().toLowerCase().replace(/\s+/g, ' ');
+      let ok = false;
+      try { ok = await sha256(pw) === ERASE_HASH; } catch (e) {}
+      if (!ok) { f.pw.value = ''; f.pw.focus(); return toast('Wrong password'); }
       try { localStorage.removeItem(OLD); } catch (e) {}
       S = blank(); save(); applyTheme(); closeSheet(); setup = null; go('home'); toast('Everything erased');
     },
-  };
-  const FORM = {
     addPlayer: f => {
       const r = addPlayer(f.n.value); if (!r) return;
       toast(r.existed ? `${r.p.name} is already here` : `${r.p.name} added`);

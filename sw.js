@@ -1,6 +1,6 @@
 // Score Hub service worker: makes the installed app work offline.
 // The page is fetched network-first (so updates show up right away), everything else cache-first.
-const CACHE = 'scorehub-v3';
+const CACHE = 'scorehub-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'logo.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -21,9 +21,10 @@ Score Hub is the Hansen family's mobile-first scorekeeping web app for game nigh
 | `favicon-32.png` | Browser tab icon. |
 | `logo.png` | 256px rounded version, used in the app header. |
 | `sw.js` | Service worker: page network-first, everything else cache-first, so the installed app works offline. Bump `CACHE` when assets change. |
+| `tools/draw-icons.py` | Pillow script that renders all icon sizes. |
 | `HANDOFF.md` | This file. |
 
-Icon design: four dark rounded tiles on a zinc gradient, holding a red circle, a gold 4-point star, a green square and a blue diamond. The icons were drawn with Python + cairocffi. To regenerate them, redraw the same design at the sizes above.
+Icon design: two dice on a zinc gradient with a faint violet glow: a dark die behind, and a white die in front whose five pips use the player palette (red, blue, amber, green, purple), plus two gold sparkles. The favicon is just the white die. The icons are drawn with Pillow: run `python3 tools/draw-icons.py .` from the repo root to regenerate every size, and bump `CACHE` in `sw.js` afterwards.
 
 ## First task: get it live
 
@@ -77,7 +78,7 @@ Everything is in one `<script>` block wrapped in `{ }`. The main parts, in order
 
 ## Known limits and good next steps
 
-- **Data is per device and per browser.** A Safari tab and the home-screen app on the same iPhone may have **separate** storage. Settings → Backup copies or pastes JSON to move data. Syncing across devices would need a backend (for example Supabase or Firebase) and would be the biggest upgrade.
+- **Data is per device and per browser.** A Safari tab and the home-screen app on the same iPhone may have **separate** storage. Settings → Backup copies or pastes JSON to move data. **Erase all** asks for the family password; only its SHA-256 hash (`ERASE_HASH`) is in the code, and input is trimmed and lowercased before hashing. To change it, replace the hash with `printf 'new password' | shasum -a 256`. Syncing across devices would need a backend (for example Supabase or Firebase) and would be the biggest upgrade.
 - **Offline:** `sw.js` caches the page, icons and font after the first visit (HTTPS only, so it is off on localhost).
 - Ideas the user may want: more games in `GAMES` (Yahtzee with a category sheet, Rummikub with negative scores for losing, golf-style low-score-wins). Low-score-wins needs a `lowWins` flag, which would change `top` in `computeStats`, `resultSheet`, `scoreChips` and the play board's "Lead" logic. Other ideas: CSV export, stats charts over time, per-game settings.
 - **Setup** preselects the last lineup for that game, falling back to the most recent game's lineup. The screen stays awake during play (Wake Lock API, where supported).
