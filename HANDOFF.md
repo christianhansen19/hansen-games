@@ -6,8 +6,8 @@ Score Hub is the Hansen family's mobile-first scorekeeping web app for game nigh
 
 - **Owner:** GitHub user `christianhansen19`
 - **Hosting:** GitHub Pages, static files only. No build step, no backend, no dependencies.
-- **Intended repo:** `christianhansen19/qwirkle-score`. Renaming it (for example to `score-hub`) is fine, because all paths are relative.
-- **Live URL once Pages is on:** `https://christianhansen19.github.io/<repo>/`
+- **Repo:** `christianhansen19/hansen-games` (renamed from `qwirkle-score`). All paths are relative, so another rename is safe, but it changes the live URL.
+- **Live URL:** `https://christianhansen19.github.io/hansen-games/`
 
 ## Files
 
@@ -27,10 +27,10 @@ Icon design: four dark rounded tiles on a zinc gradient, holding a red circle, a
 
 ## First task: get it live
 
-1. Create the repo if it doesn't exist (`gh repo create christianhansen19/qwirkle-score --public`).
+1. Create the repo if it doesn't exist (`gh repo create christianhansen19/hansen-games --public`).
 2. Commit all files above to the root of `main`.
 3. Turn on GitHub Pages from `main`, folder `/` (root):
-   `gh api -X POST repos/christianhansen19/qwirkle-score/pages -f "source[branch]=main" -f "source[path]=/"`
+   `gh api -X POST repos/christianhansen19/hansen-games/pages -f "source[branch]=main" -f "source[path]=/"`
 4. Wait for the Pages build, then open the URL and smoke-test it (see Testing).
 5. Tell the user to open the URL in **Safari** on the iPhone → Share → **Add to Home Screen**.
 
