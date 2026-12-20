@@ -1,7 +1,7 @@
 {
-  "name": "Qwirkle Scorekeeper",
-  "short_name": "Qwirkle",
-  "description": "Keep score for Qwirkle with 2–4 players.",
+  "name": "Score Hub · Hansen Family",
+  "short_name": "Score Hub",
+  "description": "The Hansen family's game-night scorekeeper.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
